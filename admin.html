@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Camama Limitada</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            background-color: #f4f6f8;
+        }
+
+        .admin-header {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            color: white;
+        }
+
+        .admin-header a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        if (localStorage.getItem('admin_logged_in') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('admin_logged_in');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <header class="admin-header">
+        <h1>Painel Administrativo</h1>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <a href="index.html">Ir para Loja &rarr;</a>
+            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.9rem;"
+                onclick="logout()">Sair</button>
+        </div>
+    </header>
+
+    <div class="container" id="admin-dashboard">
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Vendas Totais</h3>
+                <div style="font-size: 2.5rem; font-weight: bold;" id="total-orders">0</div>
+                <p>Pedidos Confirmados</p>
+            </div>
+            <div class="stat-card">
+                <h3>Receita Total</h3>
+                <div style="font-size: 2.5rem; font-weight: bold; color: green;" id="total-revenue">0 AOA</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Vendas por Dia da Semana</h3>
+                <div id="sales-chart" class="chart-placeholder">
+                    <p style="align-self: center; width: 100%; text-align: center; color: #999;">Sem dados suficientes
+                    </p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3>Demografia dos Clientes</h3>
+                <div id="demographics-stats">
+                    <!-- Stats list -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Management -->
+        <div class="stat-card" style="margin-top: 2rem;">
+            <h3>Gestão de Estoque</h3>
+
+            <details id="product-form-details"
+                style="margin-bottom: 1rem; border: 1px solid #eee; padding: 1rem; border-radius: 4px;">
+                <summary id="form-title" style="cursor: pointer; font-weight: bold; color: var(--secondary-color);">+
+                    Adicionar Novo Produto</summary>
+                <form id="add-product-form" style="margin-top: 1rem;">
+                    <div class="modal-form-grid">
+                        <div class="form-group">
+                            <label>Nome do Produto</label>
+                            <input type="text" id="new-p-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoria</label>
+                            <select id="new-p-category" required>
+                                <option value="Pesca">Pesca</option>
+                                <option value="Roupa">Roupa</option>
+                                <option value="Acessórios">Acessórios</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-form-grid">
+                        <div class="form-group">
+                            <label>Preço (AOA)</label>
+                            <input type="number" id="new-p-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estoque</label>
+                            <input type="number" id="new-p-stock" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Imagem (Upload)</label>
+                        <input type="file" id="new-p-image" accept="image/*">
+                        <div id="image-preview" class="image-preview-container"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <textarea id="new-p-desc" rows="2"></textarea>
+                    </div>
+                    <button type="submit" id="form-submit-btn" class="btn">Cadastrar Produto</button>
+                    <button type="button" class="btn btn-secondary" onclick="Admin.resetForm()">Cancelar</button>
+                </form>
+            </details>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Qtd. Estoque</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-stock-body">
+                    <!-- Rows -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Invoices -->
+        <div class="stat-card" style="margin-top: 2rem;">
+            <h3>Histórico de Faturas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pedido #</th>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-invoices-body">
+                    <!-- Invoice rows -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Newsletter & Admins -->
+        <div class="dashboard-grid" style="margin-top: 2rem;">
+            <div class="stat-card">
+                <h3>Newsletter Subscribers</h3>
+                <table class="newsletter-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="newsletter-body"></tbody>
+                </table>
+            </div>
+
+            <div class="stat-card">
+                <h3>Gerenciar Admins</h3>
+                <form id="new-admin-form"
+                    style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                    <h4>Adicionar Admin</h4>
+                    <input type="email" id="new-admin-email" placeholder="Email" required
+                        style="width: 100%; margin-bottom: 5px;">
+                    <input type="password" id="new-admin-pass" placeholder="Senha" required
+                        style="width: 100%; margin-bottom: 5px;">
+                    <button type="submit" class="btn" style="width: 100%;">Adicionar</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Admin Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admins-list-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Invoice Preview Modal (Admin) -->
+    <div id="invoice-preview-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Detalhes da Fatura</h2>
+            <div id="admin_invoice_content"
+                style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; max-height: 400px; overflow-y: auto;">
+            </div>
+            <button class="btn" onclick="App.downloadInvoice()">Download PDF</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

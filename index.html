@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camama Limitada | Pesca & Acessórios</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Camama Limitada</h1>
+        <div class="cart-icon">
+            <span>🛒 Carrinho</span>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="logo-container">CAMAMA</div>
+        <h2>Aventura Começa Aqui</h2>
+        <p>Os melhores equipamentos de pesca, roupas e acessórios profissionais.</p>
+        <button class="btn" style="background: transparent; border: 2px solid white; font-size: 1.2rem;"
+            onclick="document.getElementById('products-section').scrollIntoView()">Ver Produtos</button>
+    </div>
+
+    <!-- About Us Section -->
+    <div class="about-section">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="assets/about-fishing.jpg" alt="Equipe de Pesca Camama"
+                    onerror="this.src='https://placehold.co/600x400?text=Sobre+Nós'">
+            </div>
+            <div class="about-content">
+                <h2>Sobre Nós</h2>
+                <p>A Camama Limitada é líder no mercado de equipamentos de pesca em Angola. Com anos de tradição,
+                    oferecemos
+                    não apenas produtos, mas experiência e qualidade para pescadores amadores e profissionais.</p>
+                <p>Nossa missão é equipar sua aventura com o melhor do mercado mundial, garantindo durabilidade e
+                    performance em cada item. Contamos com especialistas prontos para lhe auxiliar na escolha ideal.</p>
+                <button class="btn" onclick="document.getElementById('products-section').scrollIntoView()">Conheça
+                    Nossa Loja</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="products-section">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Nossos Produtos</h2>
+
+        <div class="category-filter">
+            <!-- Rendered by JS -->
+        </div>
+
+        <div id="products-grid" class="products-grid">
+            <!-- Rendered by JS -->
+        </div>
+    </div>
+
+    <div class="newsletter">
+        <h3>Receba Novidades</h3>
+        <p>Cadastre-se para receber ofertas exclusivas de materiais de pesca.</p>
+        <form class="newsletter-form" onsubmit="App.subscribeNewsletter(event)">
+            <input type="email" placeholder="Seu email" required class="form-group"
+                style="margin:0; border:none; padding: 10px; width: 300px;">
+            <button type="submit" class="btn">Inscrever</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Camama Limitada</h4>
+                <p>Sua loja de confiança para pesca aquática e esportiva.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links Rápidos</h4>
+                <a href="#">Início</a>
+                <a href="#">Produtos</a>
+                <!-- Removed Admin Link for Security -->
+                <a href="#">Política de Privacidade</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>Luanda, Angola</p>
+                <p>email@camama.co.ao</p>
+                <p>+244 900 000 000</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Camama Limitada. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal">&times;</span>
+            <div id="product-modal-content">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <div id="cart-items" class="cart-items">
+                <!-- Cart Items -->
+            </div>
+            <div id="cart-total" class="cart-total">Total: 0 AOA</div>
+            <button id="btn-checkout" class="btn" style="width: 100%">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Dados para Fatura</h2>
+            <form id="invoice-form">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Gênero</label>
+                    <select id="customer-gender" required>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Feminino">Feminino</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Idade</label>
+                    <input type="number" id="customer-age" min="10" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Endereço de Entrega</label>
+                    <textarea id="customer-address" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%">Gerar Fatura</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invoice Preview Modal -->
+    <div id="invoice-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="App.cancelPurchase()">&times;</span>
+            <h2>Revisão da Fatura</h2>
+            <p>Verifique os dados abaixo antes de confirmar a compra.</p>
+
+            <div id="invoice-display" class="invoice-preview">
+                <!-- Invoice HTML -->
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" onclick="App.downloadInvoice()" style="flex: 1">⬇ Baixar
+                    Fatura</button>
+                <button class="btn btn-danger" onclick="App.cancelPurchase()" style="flex: 1">Cancelar</button>
+                <button class="btn" onclick="App.confirmPurchase()" style="flex: 1">Confirmar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

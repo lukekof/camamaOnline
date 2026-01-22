@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Administrativo | Camama Limitada</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-family: 'Times New Roman', serif;
+            border: 2px solid var(--primary-color);
+            padding: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-logo">CAMAMA</div>
+        <h2 style="margin-bottom: 1.5rem; color: #333;">Acesso Restrito</h2>
+        <form id="login-form">
+            <div class="form-group" style="text-align: left;">
+                <label>Email</label>
+                <input type="email" id="login-email" required placeholder="admin@camama.co.ao">
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label>Senha</label>
+                <input type="password" id="login-pass" required placeholder="••••••">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Entrar</button>
+            <p id="login-error" style="color: red; margin-top: 1rem; display: none;">Credenciais inválidas.</p>
+        </form>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">
+            <a href="index.html" style="color: #666; text-decoration: none;">&larr; Voltar para Loja</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+            const errorMsg = document.getElementById('login-error');
+
+            // Simple mock authentication
+            // In a real app, this would be a server request
+            if (email === 'admin@gmail.com' && pass === 'admin1234') {
+                localStorage.setItem('admin_logged_in', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+
+        // Redirect if already logged in
+        if (localStorage.getItem('admin_logged_in') === 'true') {
+            window.location.href = 'admin.html';
+        }
+    </script>
+</body>
+
+</html>
